@@ -77,7 +77,7 @@ jobs:
         run: |
           $out = "dist/${{ matrix.arch }}"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
-          $rel = "src-tauri/target/${{ matrix.target }}/release"
+          $rel = "target/${{ matrix.target }}/release"
           Copy-Item "$rel/trace.exe" $out/
           Copy-Item "$rel/bundle/nsis/*.exe" $out/
           Copy-Item "$rel/bundle/msi/*.msi" $out/
