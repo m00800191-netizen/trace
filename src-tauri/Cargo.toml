@@ -1,0 +1,23 @@
+[package]
+name = "trace"
+version = "0.1.0"
+description = "Record your mouse. Replay it exactly."
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "trace_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+trace-core = { path = "../crates/trace-core" }
+
+# Global mouse/keyboard hooks and input injection. Windows only, by design.
+[target.'cfg(windows)'.dependencies]
+rdev = "0.5"

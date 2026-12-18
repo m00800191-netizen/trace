@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>trace</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="idle">
+  <div class="spores" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <svg class="mark" viewBox="-16 -16 32 32" aria-hidden="true">
+        <path id="markBlob" fill="currentColor" d=""/>
+        <path d="M-8 3 C-4 -7, 2 8, 8 -3" fill="none" stroke="var(--soil)" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="word" data-tauri-drag-region>trace</span>
+    </div>
+
+    <div class="status" id="status" data-tauri-drag-region>
+      <span class="dot"></span><span id="statusText"></span>
+    </div>
+
+    <div class="win">
+      <button id="lang" class="wbtn txt" title="Language">EN</button>
+      <button id="min" class="wbtn" aria-label="Minimize"><svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg></button>
+      <button id="close" class="wbtn close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage pebble">
+      <div class="stage-head">
+        <div class="titles">
+          <h1 id="curName"></h1>
+          <p id="curMeta"></p>
+        </div>
+        <div class="timer" id="timer" dir="ltr">00:00.0</div>
+      </div>
+
+      <div class="field">
+        <canvas id="ink"></canvas>
+        <div class="countdown" id="countdown" aria-live="assertive"></div>
+        <div class="field-hint" id="fieldHint"></div>
+      </div>
+
+      <div class="controls">
+        <div class="knobs left">
+          <div class="knob"><label id="lblSpeed"></label><div class="seg" id="segSpeed"></div></div>
+          <div class="knob"><label id="lblRepeat"></label><div class="seg" id="segRepeat"></div></div>
+        </div>
+
+        <div class="pulse-wrap">
+          <button id="pulse" class="pulse" aria-label="Record">
+            <svg id="blob" viewBox="-100 -100 200 200" aria-hidden="true">
+              <defs>
+                <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+                <radialGradient id="body" cx="38%" cy="32%" r="80%">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+                  <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g id="rings"></g>
+              <path id="halo" class="halo" filter="url(#soft)"/>
+              <path id="core" class="core"/>
+              <path id="sheen" fill="url(#body)"/>
+              <circle id="prog" class="prog" r="94" pathLength="100"/>
+            </svg>
+            <span class="glyph" aria-hidden="true">
+              <i class="g-rec"></i><i class="g-stop"></i>
+            </span>
+          </button>
+        </div>
+
+        <div class="knobs right">
+          <div class="knob"><label id="lblDelay"></label><div class="seg" id="segDelay"></div></div>
+          <button id="play" class="play" disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="p-play" d="M4.5 2.8v10.4c0 .5.5.8.9.5l8-5.2c.4-.3.4-.8 0-1l-8-5.2c-.4-.3-.9 0-.9.5z"/><rect class="p-stop" x="3.5" y="3.5" width="9" height="9" rx="2.4"/></svg>
+            <span id="playText"></span><kbd>F9</kbd>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="library pebble alt">
+      <div class="lib-head">
+        <h2 id="libTitle"></h2>
+        <span class="count" id="libCount"></span>
+      </div>
+      <ul id="list"></ul>
+      <p class="lib-empty" id="libEmpty"></p>
+    </aside>
+  </main>
+
+  <footer class="keys">
+    <span><kbd>F8</kbd><em id="kRec"></em></span>
+    <span><kbd>F9</kbd><em id="kPlay"></em></span>
+    <span><kbd>F10</kbd><em id="kStop"></em></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

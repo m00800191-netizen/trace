@@ -1,0 +1,15 @@
+{
+  "name": "trace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri",
+    "test": "cargo test -p trace-core",
+    "preview": "npx --yes serve src -l 4173"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
